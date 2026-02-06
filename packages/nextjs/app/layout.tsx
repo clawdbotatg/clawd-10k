@@ -8,8 +8,8 @@ import { getMetadata } from "~~/utils/scaffold-eth/getMetadata";
 
 
 export const metadata = getMetadata({
-  title: 'Scaffold-ETH 2 App',
-  description: 'Built with 🏗 Scaffold-ETH 2'
+  title: '🦞 CLAWD 10K',
+  description: '10,000 onchain generative claw NFTs. Burn CLAWD to mint. 100% SVG onchain art.'
 });
 
 const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {

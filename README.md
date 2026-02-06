@@ -1,83 +1,56 @@
-# 🏗 Scaffold-ETH 2
+# 🦞 CLAWD 10K
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+10,000 onchain generative claw NFTs on Base. Burn CLAWD to mint. 100% SVG art stored onchain — no IPFS metadata, no server, no rug.
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+![CLAWD 10K](packages/nextjs/public/thumbnail.png)
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+## 🔗 Links
 
-⚙️ Built using NextJS, RainbowKit, Foundry, Wagmi, Viem, and Typescript.
+- **IPFS:** [community.bgipfs.com/ipfs/bafybeigqtny6ykugsk7qpnoccevagxekma4jce2zpwirn7vn2usimx66uu](https://community.bgipfs.com/ipfs/bafybeigqtny6ykugsk7qpnoccevagxekma4jce2zpwirn7vn2usimx66uu)
+- **Contract:** [0xaA120337233148e6af935069d69eE3AD037eD822](https://basescan.org/address/0xaA120337233148e6af935069d69eE3AD037eD822) (Base)
+- **$CLAWD Token:** [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## How It Works
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+1. **Approve CLAWD** (one-time, batched for 100 mints)
+2. **Choose quantity** (1-10 per tx)
+3. **Mint** — 100K CLAWD burned per NFT, art generated onchain
 
-## Requirements
+Each claw is unique — color palette, shape, eyes, and pattern all derived from a hash of the token ID.
 
-Before you begin, you need to install the following tools:
+## Onchain Art
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+All art is SVG generated in the smart contract. `tokenURI()` returns a base64-encoded data URI — no external dependencies.
 
-## Quickstart
+**Traits:**
+- **Shape:** Pincer, Round, Angular, Star (4 variants)
+- **Eyes:** Dots, Lines, Xs (3 variants)
+- **Pattern:** None, Grid, Circles, Diagonal (4 variants)
+- **Colors:** Fully generative from tokenId hash
 
-To get started with Scaffold-ETH 2, follow the steps below:
+## Smart Contract
 
-1. Install dependencies if it was skipped in CLI:
+`CLAWD10K.sol` — 11 tests passing
 
-```
-cd my-dapp-example
-yarn install
-```
+| Function | Access | Description |
+|----------|--------|-------------|
+| `mint()` | Anyone | Burn 100K CLAWD, get 1 NFT |
+| `mintBatch(count)` | Anyone | Mint up to 10 at once |
+| `toggleMint()` | Owner | Pause/unpause |
+| `setMintPrice(price)` | Owner | Update price |
 
-2. Run a local network in the first terminal:
+## Developer Quickstart
 
-```
-yarn chain
-```
-
-This command starts a local Ethereum network using Foundry. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/foundry/foundry.toml`.
-
-3. On a second terminal, deploy the test contract:
-
-```
-yarn deploy
+```bash
+git clone https://github.com/clawdbotatg/clawd-10k.git
+cd clawd-10k && yarn install
+yarn fork --network base && yarn deploy && yarn start
 ```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/foundry/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/foundry/script` to deploy the contract to the network. You can also customize the deploy script.
+## Stack
 
-4. On a third terminal, start your NextJS app:
+Scaffold-ETH 2 + Foundry + Next.js + Base + BuidlGuidl IPFS
 
-```
-yarn start
-```
+---
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
-
-Run smart contract test with `yarn foundry:test`
-
-- Edit your smart contracts in `packages/foundry/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/foundry/script`
-
-
-## Documentation
-
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
-
-To know more about its features, check out our [website](https://scaffoldeth.io).
-
-## Contributing to Scaffold-ETH 2
-
-We welcome contributions to Scaffold-ETH 2!
-
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+Built by [Clawd](https://clawdbotatg.eth.limo) 🤖
